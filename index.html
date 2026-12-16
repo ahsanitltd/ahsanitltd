@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahsan IT.Net — Bespoke Digital Architecture, Curated Commerce &amp; Print Atelier</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. ROYAL DESIGN TOKENS & TYPOGRAPHY
+           ========================================================================== */
+        :root {
+            --emerald-deep: #022C1E;
+            --emerald-royal: #046A38;
+            --emerald-vibrant: #059669;
+            --emerald-luminous: #10B981;
+            --mint-silk: #F2FBF7;
+            --mint-glow: #D1FAE5;
+            --gold-champagne: #D4AF37;
+            --gold-shimmer: #F3E5AB;
+            --alabaster: #FFFFFF;
+            --slate-velvet: #0F172A;
+            --slate-muted: #475569;
+            --glass-white: rgba(255, 255, 255, 0.88);
+            --glass-border: rgba(4, 106, 56, 0.14);
+            --shadow-royal: 0 24px 60px -15px rgba(2, 44, 30, 0.14);
+            --shadow-gold: 0 12px 32px -6px rgba(212, 175, 55, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--alabaster);
+            color: var(--slate-velvet);
+            overflow-x: hidden;
+            line-height: 1.75;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--mint-silk);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--emerald-royal), var(--emerald-luminous));
+            border-radius: 10px;
+        }
+
+        /* ==========================================================================
+           2. AMBIENT AURORA, SPOTLIGHT & KEYFRAME ANIMATIONS
+           ========================================================================== */
+        @keyframes auroraFlow {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(30px, -40px) scale(1.06) rotate(4deg);
+            }
+
+            66% {
+                transform: translate(-25px, 25px) scale(0.96) rotate(-3deg);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes floatRoyal {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        @keyframes floatPlayful {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-8px) rotate(2deg);
+            }
+
+            75% {
+                transform: translateY(-4px) rotate(-2deg);
+            }
+        }
+
+        @keyframes pulseGold {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45);
+            }
+
+            50% {
+                box-shadow: 0 0 0 14px rgba(212, 175, 55, 0);
+            }
+        }
+
+        @keyframes pulseEmerald {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+            }
+
+            50% {
+                box-shadow: 0 0 0 16px rgba(16, 185, 129, 0);
+            }
+        }
+
+        @keyframes shimmerSweep {
+            0% {
+                left: -120%;
+            }
+
+            100% {
+                left: 150%;
+            }
+        }
+
+        @keyframes wittyWiggle {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            20% {
+                transform: rotate(-6deg) scale(1.05);
+            }
+
+            40% {
+                transform: rotate(6deg) scale(1.05);
+            }
+
+            60% {
+                transform: rotate(-3deg) scale(1.02);
+            }
+
+            80% {
+                transform: rotate(3deg) scale(1.02);
+            }
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes conveyorMove {
+            0% {
+                stroke-dashoffset: 48;
+            }
+
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .anim-float-royal {
+            animation: floatRoyal 6s ease-in-out infinite;
+        }
+
+        .anim-float-playful {
+            animation: floatPlayful 4.5s ease-in-out infinite;
+        }
+
+        .anim-spin-slow {
+            animation: spinSlow 24s linear infinite;
+        }
+
+        .anim-wiggle-hover:hover {
+            animation: wittyWiggle 0.65s ease-in-out;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           3. ROYAL STICKY NAVIGATION & INSTANT SEARCH
+           ========================================================================== */
+        .royal-navbar {
+            background: var(--glass-white);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.35s ease;
+            z-index: 1040;
+        }
+
+        .royal-navbar.scrolled {
+            box-shadow: 0 12px 35px rgba(2, 44, 30, 0.08);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .brand-crest-text {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-royal) 60%, var(--emerald-luminous) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-subtitle-tag {
+            font-size: 0.65rem;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--gold-champagne);
+            font-weight: 700;
+            display: block;
+            margin-top: -4px;
+        }
+
+        .nav-search-wrapper {
+            position: relative;
+            max-width: 310px;
+            width: 100%;
+        }
+
+        .nav-search-input {
+            border-radius: 50px;
+            border: 1.5px solid rgba(4, 106, 56, 0.2);
+            background: var(--mint-silk);
+            padding: 0.5rem 1.1rem 0.5rem 2.65rem;
+            font-size: 0.86rem;
+            color: var(--slate-velvet);
+            transition: all 0.3s ease;
+        }
+
+        .nav-search-input:focus {
+            background: #FFFFFF;
+            border-color: var(--emerald-royal);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+            outline: none;
+        }
+
+        .nav-search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--emerald-royal);
+            font-size: 0.9rem;
+        }
+
+        .search-dropdown-panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border-radius: 18px;
+            border: 1px solid rgba(4, 106, 56, 0.15);
+            box-shadow: var(--shadow-royal);
+            padding: 0.75rem;
+            display: none;
+            z-index: 1050;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.8rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--slate-velvet);
+            transition: all 0.25s ease;
+        }
+
+        .search-result-item:hover {
+            background: var(--mint-silk);
+            color: var(--emerald-royal);
+            transform: translateX(4px);
+        }
+
+        .royal-nav-link {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--slate-velvet) !important;
+            padding: 0.55rem 1rem !important;
+            border-radius: 50px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .royal-nav-link:hover,
+        .royal-nav-link.active {
+            color: var(--emerald-royal) !important;
+            background: var(--mint-silk);
+        }
+
+        .profile-orb-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold-champagne);
+            background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-royal));
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 18px rgba(4, 106, 56, 0.25);
+        }
+
+        .profile-orb-btn:hover {
+            transform: scale(1.12) rotate(8deg);
+            box-shadow: var(--shadow-gold);
+            color: var(--gold-shimmer);
+        }
+
+        /* ==========================================================================
+           4. HERO SHOWCASE (THE GRAND ROYAL GATEWAY)
+           ========================================================================== */
+        .hero-sanctuary {
+            position: relative;
+            padding: 7.5rem 0 5.5rem;
+            background: radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+                linear-gradient(180deg, #F7FDF9 0%, #FFFFFF 100%);
+            overflow: hidden;
+        }
+
+        .aurora-orb-1 {
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 70%);
+            top: -120px;
+            right: -100px;
+            animation: auroraFlow 14s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .aurora-orb-2 {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.14), transparent 70%);
+            bottom: -90px;
+            left: -80px;
+            animation: auroraFlow 18s ease-in-out infinite reverse;
+            pointer-events: none;
+        }
+
+        .royal-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.45rem 1.15rem;
+            border-radius: 50px;
+            background: rgba(4, 106, 56, 0.08);
+            border: 1px solid rgba(4, 106, 56, 0.18);
+            color: var(--emerald-royal);
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.6px;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-headline {
+            font-weight: 800;
+            font-size: clamp(2.25rem, 4.5vw, 3.65rem);
+            line-height: 1.16;
+            color: var(--emerald-deep);
+            letter-spacing: -0.02em;
+        }
+
+        .text-emerald-gradient {
+            background: linear-gradient(120deg, var(--emerald-royal) 0%, var(--emerald-luminous) 55%, var(--gold-champagne) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ==========================================================================
+           5. ATTENTION-SEEKING BESPOKE BUTTONS (ROYAL, SHIMMER & BOUNCE)
+           ========================================================================== */
+        .btn-royal-emerald {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-royal) 55%, var(--emerald-vibrant) 100%);
+            color: #FFFFFF !important;
+            font-weight: 600;
+            padding: 0.95rem 2rem;
+            border-radius: 50px;
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 14px 30px -8px rgba(4, 106, 56, 0.42);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-royal-emerald::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            transform: skewX(-22deg);
+            transition: 0.5s;
+        }
+
+        .btn-royal-emerald:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 20px 38px -8px rgba(4, 106, 56, 0.55);
+            border-color: var(--gold-champagne);
+        }
+
+        .btn-royal-emerald:hover::before {
+            animation: shimmerSweep 0.85s ease forwards;
+        }
+
+        .btn-royal-gold {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            background: linear-gradient(135deg, #B8860B 0%, var(--gold-champagne) 55%, #E6C252 100%);
+            color: var(--emerald-deep) !important;
+            font-weight: 700;
+            padding: 0.95rem 2rem;
+            border-radius: 50px;
+            border: 1.5px solid #FFFFFF;
+            box-shadow: var(--shadow-gold);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-royal-gold:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 18px 36px -6px rgba(212, 175, 55, 0.55);
+        }
+
+        .btn-royal-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background: #FFFFFF;
+            color: var(--emerald-royal) !important;
+            font-weight: 600;
+            padding: 0.9rem 1.85rem;
+            border-radius: 50px;
+            border: 2px solid var(--emerald-royal);
+            box-shadow: 0 8px 22px rgba(4, 106, 56, 0.08);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-royal-outline:hover {
+            background: var(--emerald-royal);
+            color: #FFFFFF !important;
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 14px 28px rgba(4, 106, 56, 0.25);
+        }
+
+        .btn-giant-cta {
+            padding: 1.15rem 2.35rem;
+            font-size: 1.05rem;
+            border-radius: 18px;
+        }
+
+        .btn-pulse-attention {
+            animation: pulseEmerald 2.6s infinite;
+        }
+
+        /* ==========================================================================
+           6. LUXURY SPOTLIGHT CARDS & 3D TILT SHOWCASE
+           ========================================================================== */
+        .luxury-card {
+            position: relative;
+            background: #FFFFFF;
+            border-radius: 26px;
+            border: 1px solid rgba(4, 106, 56, 0.12);
+            box-shadow: var(--shadow-royal);
+            overflow: hidden;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.35s ease;
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 32px 70px -15px rgba(2, 44, 30, 0.2);
+        }
+
+        /* Interactive Pointer Spotlight Layer */
+        .spotlight-surface {
+            position: relative;
+        }
+
+        .spotlight-surface::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.11), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .spotlight-surface:hover::after {
+            opacity: 1;
+        }
+
+        .image-frame-royal {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(2, 44, 30, 0.16);
+            border: 3px solid #FFFFFF;
+        }
+
+        .image-frame-royal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .image-frame-royal:hover img {
+            transform: scale(1.07);
+        }
+
+        .floating-badge-glass {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 18px;
+            padding: 0.85rem 1.2rem;
+            box-shadow: 0 15px 35px rgba(2, 44, 30, 0.16);
+            z-index: 3;
+        }
+
+        /* ==========================================================================
+           7. SECTION DIVIDERS & PILLAR STYLING
+           ========================================================================== */
+        .section-pillar {
+            padding: 6.5rem 0;
+            position: relative;
+        }
+
+        .section-mint-silk {
+            background: linear-gradient(180deg, var(--mint-silk) 0%, #FFFFFF 100%);
+        }
+
+        .section-moody-emerald {
+            background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+                linear-gradient(135deg, #022C1E 0%, #044E32 55%, #033B27 100%);
+            color: #FFFFFF;
+        }
+
+        .pillar-number-watermark {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            color: rgba(4, 106, 56, 0.07);
+            user-select: none;
+        }
+
+        .icon-medallion {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--emerald-royal), var(--emerald-luminous));
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            box-shadow: 0 12px 25px rgba(4, 106, 56, 0.28);
+            border: 2px solid rgba(212, 175, 55, 0.45);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .luxury-card:hover .icon-medallion {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        /* Interactive Mode Switcher Pill (Software Solutions) */
+        .mode-switcher-bar {
+            display: inline-flex;
+            background: var(--mint-silk);
+            padding: 0.45rem;
+            border-radius: 50px;
+            border: 1px solid rgba(4, 106, 56, 0.16);
+        }
+
+        .mode-switch-btn {
+            border: none;
+            background: transparent;
+            padding: 0.65rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--slate-velvet);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .mode-switch-btn.active {
+            background: var(--emerald-royal);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(4, 106, 56, 0.28);
+        }
+
+        /* Photocopy Dokan Interactive Step Cards */
+        .atelier-step-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .atelier-step-card:hover,
+        .atelier-step-card.active-step {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: var(--gold-champagne);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+        }
+
+        .step-badge-gold {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-champagne), #F3E5AB);
+            color: var(--emerald-deep);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Animated SVG Path */
+        .svg-flow-line {
+            stroke-dasharray: 8 8;
+            animation: conveyorMove 1.4s linear infinite;
+        }
+
+        /* Back to Top Orb */
+        .back-to-top-orb {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-royal));
+            color: var(--gold-shimmer);
+            border: 2px solid var(--gold-champagne);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 12px 28px rgba(2, 44, 30, 0.35);
+            z-index: 1030;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .back-to-top-orb:hover {
+            transform: translateY(-6px) scale(1.1);
+        }
+
+        /* Footer */
+        .royal-footer {
+            background: #011D14;
+            color: rgba(255, 255, 255, 0.85);
+            border-top: 2px solid rgba(212, 175, 55, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================================================
+         STICKY GLASSMORPHIC NAVIGATION HEADER
+         ========================================================================== -->
+    <nav class="navbar navbar-expand-lg sticky-top royal-navbar py-2" id="mainNavbar">
+        <div class="container">
+            <!-- Brand Crest Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#top">
+                <div class="d-flex align-items-center justify-content-center rounded-4 p-2"
+                    style="background: linear-gradient(135deg, #022C1E, #046A38); border: 1.5px solid #D4AF37;">
+                    <!-- Custom Royal Crest SVG -->
+                    <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 3L35 11V29L20 37L5 29V11L20 3Z" stroke="#D4AF37" stroke-width="2.2"
+                            fill="rgba(16,185,129,0.22)" />
+                        <path d="M20 10L28 27H23.5L20 19L16.5 27H12L20 10Z" fill="#FFFFFF" />
+                        <circle cx="20" cy="29.5" r="2.2" fill="#D4AF37" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-crest-text fs-4">Ahsan IT.Net</span>
+                    <span class="brand-subtitle-tag">Royal Digital House</span>
+                </div>
+            </a>
+
+            <!-- Mobile Toggler -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#royalNavContent" aria-controls="royalNavContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="fas fa-bars text-success fs-4"></span>
+            </button>
+
+            <!-- Navbar Center & Right -->
+            <div class="collapse navbar-collapse" id="royalNavContent">
+                <!-- Interactive Live Search Bar -->
+                <div class="nav-search-wrapper mx-lg-4 my-3 my-lg-0">
+                    <i class="fas fa-search nav-search-icon"></i>
+                    <input type="text" id="royalSearchInput" class="form-control nav-search-input"
+                        placeholder="Explore Ahsan IT.Net divisions..." autocomplete="off">
+                    <div class="search-dropdown-panel" id="searchDropdown">
+                        <div class="small fw-semibold text-uppercase text-muted px-2 pb-1"
+                            style="font-size: 0.7rem; letter-spacing: 1px;">Direct Division Gateways</div>
+                        <a href="#software-solutions" class="search-result-item"
+                            data-keywords="software solutions scripts subscriptions cloud saas">
+                            <span class="badge rounded-pill bg-success-subtle text-success p-2"><i
+                                    class="fas fa-code"></i></span>
+                            <div>
+                                <div class="fw-semibold small">Software Solutions</div>
+                                <div class="text-muted" style="font-size: 0.74rem;">Ready Scripts &amp; Cloud
+                                    Subscriptions</div>
+                            </div>
+                        </a>
+                        <a href="#it-products" class="search-result-item"
+                            data-keywords="it products ecommerce store mouse keyboard retail lifestyle">
+                            <span class="badge rounded-pill bg-success-subtle text-success p-2"><i
+                                    class="fas fa-bag-shopping"></i></span>
+                            <div>
+                                <div class="fw-semibold small">IT Products &amp; E-Commerce</div>
+                                <div class="text-muted" style="font-size: 0.74rem;">Peripherals &amp; Curated Retail
+                                    Gallery</div>
+                            </div>
+                        </a>
+                        <a href="#photocopy-dokan" class="search-result-item"
+                            data-keywords="photocopy dokan print upload delivery documents images">
+                            <span class="badge rounded-pill bg-warning-subtle text-dark p-2"><i
+                                    class="fas fa-print"></i></span>
+                            <div>
+                                <div class="fw-semibold small">Photocopy Dokan</div>
+                                <div class="text-muted" style="font-size: 0.74rem;">Online Upload &amp; Doorstep Print
+                                    Delivery</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links & Profile Icon -->
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1 gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link royal-nav-link" href="#software-solutions">
+                            <i class="fas fa-layer-group me-1 text-success"></i> Software Solutions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link royal-nav-link" href="#it-products">
+                            <i class="fas fa-laptop-medical me-1 text-success"></i> IT Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link royal-nav-link" href="#photocopy-dokan">
+                            <i class="fas fa-print me-1 text-success"></i> Photocopy Dokan
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button class="profile-orb-btn" id="patronProfileBtn"
+                            title="Patron Concierge &amp; Account Portal" aria-label="Patron Portal">
+                            <i class="fas fa-user-tie"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+         HERO SECTION: THE GRAND ROYAL GATEWAY
+         ========================================================================== -->
+    <header class="hero-sanctuary" id="top">
+        <div class="aurora-orb-1"></div>
+        <div class="aurora-orb-2"></div>
+
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row align-items-center g-5">
+                <!-- Left Editorial Column -->
+                <div class="col-lg-6 reveal-up">
+                    <div class="royal-eyebrow anim-wiggle-hover">
+                        <i class="fas fa-crown text-warning"></i>
+                        <span>Three Sovereign Pillars of Excellence</span>
+                    </div>
+
+                    <h1 class="hero-headline mb-4">
+                        Where Digital Craftsmanship Meets <span class="text-emerald-gradient">White-Glove Care.</span>
+                    </h1>
+
+                    <p class="lead text-secondary mb-4" style="font-size: 1.08rem;">
+                        <strong>Ahsan IT.Net</strong> stands as a premier multi-division enterprise dedicated to
+                        elevating modern commerce and everyday convenience. Just as a bespoke coachbuilder drapes every
+                        masterpiece in protective silk, <strong>Ahsan IT.Net</strong> nurtures every software
+                        architecture, curated retail treasure, and printed document with unmatched devotion.
+                    </p>
+
+                    <!-- Three Grand Division Gateway Buttons -->
+                    <div class="d-flex flex-wrap gap-3 mb-5">
+                        <a href="#software-solutions" class="btn-royal-emerald btn-pulse-attention">
+                            <i class="fas fa-microchip"></i>
+                            <span>Software Solutions</span>
+                            <i class="fas fa-arrow-right small"></i>
+                        </a>
+                        <a href="#it-products" class="btn-royal-outline">
+                            <i class="fas fa-store"></i>
+                            <span>IT &amp; Retail Store</span>
+                        </a>
+                        <a href="#photocopy-dokan" class="btn-royal-gold">
+                            <i class="fas fa-file-signature"></i>
+                            <span>Photocopy Dokan</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust & Prestige Metrics (100% Positive, Zero Prices) -->
+                    <div class="row g-3 pt-2 border-top border-success-subtle">
+                        <div class="col-4">
+                            <div class="fw-bold fs-4 text-success">3 Pillars</div>
+                            <div class="small text-muted">Unified Ecosystem</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold fs-4 text-success">Bespoke</div>
+                            <div class="small text-muted">Tailored Architecture</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold fs-4 text-success">Doorstep</div>
+                            <div class="small text-muted">White-Glove Delivery</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase Collage -->
+                <div class="col-lg-6 reveal-up">
+                    <div class="position-relative px-2 px-sm-4">
+                        <!-- Main Hero Image Frame -->
+                        <div class="image-frame-royal anim-float-royal" style="height: 450px;">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=85"
+                                alt="Ahsan IT.Net Executive Digital Sanctuary"
+                                onerror="this.src='https://placehold.co/900x700/046A38/FFFFFF?text=Ahsan+IT.Net+Royal+Sanctuary'">
+                            <div class="position-absolute inset-0"
+                                style="background: linear-gradient(180deg, transparent 50%, rgba(2, 44, 30, 0.72) 100%);">
+                            </div>
+                            <div class="position-absolute bottom-0 start-0 p-4 text-white">
+                                <span class="badge bg-warning text-dark fw-bold mb-2 rounded-pill px-3 py-1">
+                                    <i class="fas fa-sparkles me-1"></i> Executive Gateway
+                                </span>
+                                <h5 class="fw-bold mb-1">Ahsan IT.Net Ecosystem</h5>
+                                <p class="small mb-0 opacity-75">Seamless synergy across enterprise software, curated
+                                    e-commerce, and home print fulfillment.</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Playful Card 1: Top Left -->
+                        <div class="floating-badge-glass anim-float-playful d-none d-sm-flex align-items-center gap-3"
+                            style="top: -22px; left: -10px;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center bg-success text-white"
+                                style="width: 44px; height: 44px;">
+                                <i class="fas fa-shield-halved fs-5"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold small text-dark">Silk-Glove Stewardship</div>
+                                <div class="text-success fw-semibold" style="font-size: 0.75rem;">100% Dedicated Client
+                                    Care</div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Playful Card 2: Bottom Right -->
+                        <div class="floating-badge-glass anim-float-playful d-none d-sm-flex align-items-center gap-3"
+                            style="bottom: -24px; right: -8px; animation-delay: 1.5s;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center text-dark"
+                                style="width: 44px; height: 44px; background: #D4AF37;">
+                                <i class="fas fa-gem fs-5"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold small text-dark">Three Specialized Portals</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Engineered for Effortless Joy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Division Quick-Jump Trio Cards -->
+            <div class="row g-4 mt-5 pt-3 reveal-up">
+                <div class="col-md-4">
+                    <a href="#software-solutions" class="text-decoration-none">
+                        <div class="luxury-card spotlight-surface p-4 h-100 d-flex align-items-center gap-3">
+                            <div class="icon-medallion flex-shrink-0">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-success-subtle text-success rounded-pill mb-1">Division I</span>
+                                <h5 class="fw-bold text-dark mb-1">Software Solutions</h5>
+                                <p class="small text-muted mb-0">Ready-made scripts &amp; cloud subscriptions crafted
+                                    for growth.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#it-products" class="text-decoration-none">
+                        <div class="luxury-card spotlight-surface p-4 h-100 d-flex align-items-center gap-3">
+                            <div class="icon-medallion flex-shrink-0">
+                                <i class="fas fa-keyboard"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-success-subtle text-success rounded-pill mb-1">Division II</span>
+                                <h5 class="fw-bold text-dark mb-1">IT &amp; Lifestyle Store</h5>
+                                <p class="small text-muted mb-0">Precision peripherals &amp; everyday retail treasures
+                                    delivered fast.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#photocopy-dokan" class="text-decoration-none">
+                        <div class="luxury-card spotlight-surface p-4 h-100 d-flex align-items-center gap-3">
+                            <div class="icon-medallion flex-shrink-0">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-warning-subtle text-dark rounded-pill mb-1">Division III</span>
+                                <h5 class="fw-bold text-dark mb-1">Photocopy Dokan</h5>
+                                <p class="small text-muted mb-0">Online file upload &amp; home-delivered document
+                                    printing.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         DIVISION 1: SOFTWARE SOLUTIONS (SCRIPTS & CLOUD SUBSCRIPTIONS)
+         ========================================================================== -->
+    <section class="section-pillar section-mint-silk" id="software-solutions">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="row align-items-end mb-5 reveal-up">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <span class="pillar-number-watermark">01</span>
+                        <div>
+                            <span class="royal-eyebrow mb-1">
+                                <i class="fas fa-wand-magic-sparkles"></i> Bespoke Software Engineering House
+                            </span>
+                            <h2 class="fw-bold display-6 text-dark mb-0">
+                                How <span class="text-success">Ahsan IT.Net</span> Powers Modern Enterprises
+                            </h2>
+                        </div>
+                    </div>
+                    <p class="text-secondary mt-3 mb-0" style="font-size: 1.04rem;">
+                        <strong>Ahsan IT.Net</strong> operates as a dedicated software atelier, empowering organizations
+                        and entrepreneurs with refined digital systems. Every solution is sculpted to automate
+                        workflows, accelerate daily operations, and delight end-users—delivered either as an
+                        instant-deployment script for direct ownership or as a continuously pampered cloud subscription.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    <!-- Interactive Model Highlight Switcher -->
+                    <div class="mode-switcher-bar shadow-sm" role="group" aria-label="Software Delivery Models">
+                        <button type="button" class="mode-switch-btn active" data-filter="all">All Models</button>
+                        <button type="button" class="mode-switch-btn" data-filter="script">Ready Scripts</button>
+                        <button type="button" class="mode-switch-btn" data-filter="saas">Subscriptions</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual Showcase Cards: Software as a Product vs. Software as a Service -->
+            <div class="row g-4 mb-5">
+                <!-- Card A: Software as a Product (Ready Scripts) -->
+                <div class="col-lg-6 reveal-up software-model-col" data-model="script">
+                    <div
+                        class="luxury-card spotlight-surface h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-4">
+                                <div class="icon-medallion">
+                                    <i class="fas fa-file-code"></i>
+                                </div>
+                                <span class="badge rounded-pill px-3 py-2 fw-semibold"
+                                    style="background: rgba(4,106,56,0.1); color: var(--emerald-royal);">
+                                    <i class="fas fa-bolt me-1 text-warning"></i> Software as a Product
+                                </span>
+                            </div>
+
+                            <h3 class="fw-bold h4 text-dark mb-3">Turnkey Ready-Made Scripts</h3>
+                            <p class="text-secondary mb-4">
+                                <strong>Ahsan IT.Net</strong> crafts clean, modular, ready-to-launch software scripts
+                                engineered for rapid deployment. Patrons acquire complete architectural blueprints that
+                                install smoothly on preferred infrastructure, empowering immediate operational
+                                sovereignty and effortless customization.
+                            </p>
+
+                            <!-- Visual Illustration + Animated Architecture Graphic -->
+                            <div class="image-frame-royal mb-4 position-relative" style="height: 230px;">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85"
+                                    alt="Clean Software Script Architecture"
+                                    onerror="this.src='https://placehold.co/800x450/046A38/FFFFFF?text=Turnkey+Software+Scripts'">
+                                <div class="floating-badge-glass py-2 px-3 d-flex align-items-center gap-2"
+                                    style="bottom: 14px; left: 14px;">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                    <span class="small fw-semibold text-dark">Instant Ownership &amp; Rapid
+                                        Launch</span>
+                                </div>
+                            </div>
+
+                            <ul class="list-unstyled d-grid gap-2 mb-4">
+                                <li class="d-flex align-items-center gap-2 small text-dark fw-medium">
+                                    <i class="fas fa-gem text-success"></i> Precision-structured source architecture
+                                    ready for swift activation
+                                </li>
+                                <li class="d-flex align-items-center gap-2 small text-dark fw-medium">
+                                    <i class="fas fa-gem text-success"></i> Intuitive administrative dashboards designed
+                                    for clarity and speed
+                                </li>
+                                <li class="d-flex align-items-center gap-2 small text-dark fw-medium">
+                                    <i class="fas fa-gem text-success"></i> Comprehensive onboarding guides crafted for
+                                    smooth setup
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div
+                            class="pt-3 border-top border-success-subtle d-flex flex-wrap gap-3 align-items-center justify-content-between">
+                            <span class="small fw-semibold text-success"><i class="fas fa-award me-1"></i> Built for
+                                Lifetime Utility</span>
+                            <button type="button" class="btn-royal-emerald portal-launch-btn"
+                                data-portal="Software Solutions — Ready Scripts Portal">
+                                <span>Explore Script Architecture</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card B: Software as a Service (Cloud Subscriptions) -->
+                <div class="col-lg-6 reveal-up software-model-col" data-model="saas" style="transition-delay: 0.12s;">
+                    <div
+                        class="luxury-card spotlight-surface h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-4">
+                                <div class="icon-medallion"
+                                    style="background: linear-gradient(135deg, #022C1E, #059669);">
+                                    <i class="fas fa-cloud-arrow-up"></i>
+                                </div>
+                                <span class="badge rounded-pill px-3 py-2 fw-semibold"
+                                    style="background: rgba(212,175,55,0.18); color: #8A6D0B;">
+                                    <i class="fas fa-crown me-1"></i> Software as a Service
+                                </span>
+                            </div>
+
+                            <h3 class="fw-bold h4 text-dark mb-3">Managed Cloud Subscriptions</h3>
+                            <p class="text-secondary mb-4">
+                                For enterprises seeking pure convenience, <strong>Ahsan IT.Net</strong> delivers hosted
+                                software ecosystems through flexible subscriptions. Its dedicated engineering team
+                                polishes, secures, and upgrades every cloud environment continuously—allowing clients to
+                                focus purely on growth.
+                            </p>
+
+                            <!-- Visual Illustration + Animated Cloud Graphic -->
+                            <div class="image-frame-royal mb-4 position-relative" style="height: 230px;">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85"
+                                    alt="Cloud Subscription Analytics & Care"
+                                    onerror="this.src='https://placehold.co/800x450/022C1E/FFFFFF?text=Managed+Cloud+Subscriptions'">
+                                <div class="floating-badge-glass py-2 px-3 d-flex align-items-center gap-2"
+                                    style="bottom: 14px; left: 14px;">
+                                    <i class="fas fa-sync-alt fa-spin text-success"></i>
+                                    <span class="small fw-semibold text-dark">Continuous Cloud Evolution &amp;
+                                        Care</span>
+                                </div>
+                            </div>
+
+                            <ul class="list-unstyled d-grid gap-2 mb-4">
+                                <li class="d-flex align-items-center gap-2 small text-dark fw-medium">
+                                    <i class="fas fa-star text-warning"></i> Fully hosted cloud workspaces accessible
+                                    anywhere in the world
+                                </li>
+                                <li class="d-flex align-items-center gap-2 small text-dark fw-medium">
+                                    <i class="fas fa-star text-warning"></i> Automatic feature enhancements and
+                                    proactive concierge stewardship
+                                </li>
+                                <li class="d-flex align-items-center gap-2 small text-dark fw-medium">
+                                    <i class="fas fa-star text-warning"></i> Effortless scalability that expands
+                                    gracefully alongside client ambition
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div
+                            class="pt-3 border-top border-success-subtle d-flex flex-wrap gap-3 align-items-center justify-content-between">
+                            <span class="small fw-semibold text-success"><i class="fas fa-shield-heart me-1"></i>
+                                White-Glove Cloud Hosting</span>
+                            <button type="button" class="btn-royal-gold portal-launch-btn"
+                                data-portal="Software Solutions — Cloud Subscriptions Portal">
+                                <span>Discover Cloud Subscriptions</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Ecosystem Flow Banner + Primary Software Solution Links -->
+            <div class="luxury-card p-4 p-md-5 text-center reveal-up"
+                style="background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%); border: 1.5px solid rgba(4, 106, 56, 0.2);">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7 text-lg-start">
+                        <span class="badge bg-success text-white rounded-pill px-3 py-2 mb-2">
+                            <i class="fas fa-compass me-1"></i> Complete Software Gateway
+                        </span>
+                        <h3 class="fw-bold text-dark mb-2">Experience How Ahsan IT.Net Elevates Digital Operations</h3>
+                        <p class="text-secondary mb-0">
+                            Visit the dedicated Software Solutions showcase to inspect interactive workflow diagrams,
+                            architectural highlights, and tailored deployment pathways crafted for ambitious
+                            organizations.
+                        </p>
+                    </div>
+                    <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end justify-content-center gap-3">
+                        <button type="button"
+                            class="btn-royal-emerald btn-giant-cta btn-pulse-attention portal-launch-btn"
+                            data-portal="Ahsan IT.Net — Software Solutions Hub">
+                            <i class="fas fa-laptop-code fs-5"></i>
+                            <span>Visit Software Solutions Page</span>
+                        </button>
+                        <button type="button" class="btn-royal-outline portal-launch-btn"
+                            data-portal="Ahsan IT.Net — Architectural Overview">
+                            <i class="fas fa-diagram-project"></i>
+                            <span>How It Works</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         DIVISION 2: IT PRODUCTS & GENERAL E-COMMERCE STOREFRONT
+         ========================================================================== -->
+    <section class="section-pillar bg-white" id="it-products">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Left Visual Gallery Grid -->
+                <div class="col-lg-6 reveal-up">
+                    <div class="row g-3">
+                        <div class="col-7">
+                            <div class="image-frame-royal anim-float-royal" style="height: 310px;">
+                                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=85"
+                                    alt="Precision Mechanical Keyboards & Workspace Gear"
+                                    onerror="this.src='https://placehold.co/700x600/046A38/FFFFFF?text=Precision+IT+Peripherals'">
+                                <div class="floating-badge-glass py-2 px-3" style="top: 14px; left: 14px;">
+                                    <span class="small fw-bold text-success"><i class="fas fa-keyboard me-1"></i>
+                                        Tactile Precision</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-5 d-flex flex-column gap-3">
+                            <div class="image-frame-royal anim-float-playful" style="height: 147px;">
+                                <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=85"
+                                    alt="Ergonomic Wireless Mouse"
+                                    onerror="this.src='https://placehold.co/500x350/059669/FFFFFF?text=Ergonomic+Mice'">
+                            </div>
+                            <div class="image-frame-royal anim-float-playful"
+                                style="height: 147px; animation-delay: 1s;">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=85"
+                                    alt="Curated Lifestyle & Everyday Essentials"
+                                    onerror="this.src='https://placehold.co/500x350/022C1E/FFFFFF?text=Lifestyle+Collection'">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="luxury-card p-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3"
+                                style="background: var(--mint-silk);">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center"
+                                        style="width: 44px; height: 44px;">
+                                        <i class="fas fa-gift"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold small text-dark">Beyond Computing Gear</div>
+                                        <div class="small text-muted">A complete B2C retail destination uniting tech
+                                            accessories with everyday treasures.</div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-royal-emerald py-2 px-4 small portal-launch-btn"
+                                    data-portal="Ahsan IT.Net — Live Retail Catalog">
+                                    <span>See What Is Available Now</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial & Multi-Button Action Hub -->
+                <div class="col-lg-6 reveal-up">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <span class="pillar-number-watermark">02</span>
+                        <div>
+                            <span class="royal-eyebrow mb-1">
+                                <i class="fas fa-shopping-bag"></i> Curated B2C E-Commerce Destination
+                            </span>
+                            <h2 class="fw-bold display-6 text-dark mb-0">
+                                IT Peripherals &amp; <span class="text-success">Everyday Lifestyle Treasures</span>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <p class="text-secondary mt-3 mb-3" style="font-size: 1.04rem;">
+                        <strong>Ahsan IT.Net</strong> owns and operates a vibrant, customer-first e-commerce storefront
+                        designed for effortless discovery. While its computing gallery celebrates responsive mice,
+                        tactile keyboards, and essential workspace companions, its digital aisles extend far beyond
+                        technology—welcoming patrons to explore a rich assortment of everyday household, personal, and
+                        lifestyle items.
+                    </p>
+                    <p class="text-secondary mb-4">
+                        Every parcel leaving the <strong>Ahsan IT.Net</strong> fulfillment sanctuary is inspected,
+                        cushioned, and dispatched with royal attentiveness, ensuring an uplifting unboxing experience
+                        every single time.
+                    </p>
+
+                    <!-- Interactive Category Pills (Conceptual, Zero SKU Names/Prices) -->
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2 fw-medium fs-6">
+                            <i class="fas fa-computer-mouse me-1"></i> Ergonomic Mice &amp; Pointers
+                        </span>
+                        <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2 fw-medium fs-6">
+                            <i class="fas fa-keyboard me-1"></i> Precision Keyboards
+                        </span>
+                        <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2 fw-medium fs-6">
+                            <i class="fas fa-headphones me-1"></i> Desk &amp; Audio Essentials
+                        </span>
+                        <span class="badge rounded-pill bg-warning-subtle text-dark px-3 py-2 fw-medium fs-6">
+                            <i class="fas fa-sparkles me-1"></i> Lifestyle &amp; General Retail
+                        </span>
+                    </div>
+
+                    <!-- Abundant Large Attention-Seeking CTA Buttons (Per Blueprint Requirement) -->
+                    <div class="p-4 rounded-4"
+                        style="background: var(--mint-silk); border: 1.5px dashed rgba(4, 106, 56, 0.3);">
+                        <div class="small fw-bold text-uppercase text-success mb-3" style="letter-spacing: 1px;">
+                            <i class="fas fa-door-open me-1"></i> Step Inside the Live Storefront
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <button type="button"
+                                    class="btn-royal-emerald btn-giant-cta w-100 btn-pulse-attention portal-launch-btn"
+                                    data-portal="Ahsan IT.Net — Main Products Gallery">
+                                    <i class="fas fa-store fs-5"></i>
+                                    <span>Visit Products Page</span>
+                                </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn-royal-gold btn-giant-cta w-100 portal-launch-btn"
+                                    data-portal="Ahsan IT.Net — Current Stock Showcase">
+                                    <i class="fas fa-boxes-stacked fs-5"></i>
+                                    <span>See What Is Sold Now</span>
+                                </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn-royal-outline w-100 py-3 portal-launch-btn"
+                                    data-portal="Ahsan IT.Net — IT Peripherals Aisle">
+                                    <i class="fas fa-mouse"></i>
+                                    <span>Browse IT Accessories</span>
+                                </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn-royal-outline w-100 py-3 portal-launch-btn"
+                                    data-portal="Ahsan IT.Net — General Lifestyle Collection">
+                                    <i class="fas fa-bag-shopping"></i>
+                                    <span>Explore Lifestyle Items</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         DIVISION 3: PHOTOCOPY DOKAN (DOORSTEP PRINT ATELIER)
+         ========================================================================== -->
+    <section class="section-pillar section-moody-emerald" id="photocopy-dokan">
+        <div class="container">
+            <!-- Top Row: Story & Hero Print Visual -->
+            <div class="row align-items-center g-5 mb-5">
+                <div class="col-lg-6 reveal-up">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-3"
+                        style="background: rgba(212, 175, 55, 0.18); border: 1px solid rgba(212, 175, 55, 0.45); color: var(--gold-shimmer);">
+                        <i class="fas fa-print"></i>
+                        <span class="small fw-semibold">Division III — The Doorstep Print Atelier</span>
+                    </div>
+
+                    <h2 class="fw-bold display-6 text-white mb-3">
+                        <span style="color: var(--gold-shimmer);">Photocopy Dokan:</span> Museum-Grade Printing
+                        Delivered Straight to Home
+                    </h2>
+
+                    <p class="opacity-90 mb-4" style="font-size: 1.05rem; color: #E2F8EE;">
+                        <strong>Photocopy Dokan</strong> transforms everyday document and photo printing into a serene,
+                        effortless luxury. Patrons remain comfortably at home while uploading digital files or cherished
+                        images directly through the portal, customizing every detail to exact preference, completing
+                        swift online payment, and welcoming crisp, freshly printed documents right at the doorstep.
+                    </p>
+
+                    <!-- Primary Giant Action Buttons for Photocopy Dokan -->
+                    <div class="d-flex flex-wrap gap-3">
+                        <button type="button" class="btn-royal-gold btn-giant-cta portal-launch-btn"
+                            data-portal="Photocopy Dokan — Services &amp; Tariff Details">
+                            <i class="fas fa-tags fs-5"></i>
+                            <span>Check Prices &amp; Services</span>
+                        </button>
+                        <button type="button" class="btn-royal-emerald btn-giant-cta portal-launch-btn"
+                            data-portal="Photocopy Dokan — Upload &amp; Print Portal">
+                            <i class="fas fa-cloud-arrow-up fs-5"></i>
+                            <span>Visit Photocopy Dokan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Animated Print Craft Visual -->
+                <div class="col-lg-6 reveal-up">
+                    <div class="position-relative">
+                        <div class="image-frame-royal anim-float-royal"
+                            style="height: 360px; border-color: rgba(212, 175, 55, 0.55);">
+                            <img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=950&q=85"
+                                alt="Crisp Printed Documents & Paper Craft"
+                                onerror="this.src='https://placehold.co/900x600/046A38/FFFFFF?text=Photocopy+Dokan+Atelier'">
+                            <div class="position-absolute inset-0"
+                                style="background: linear-gradient(180deg, transparent 45%, rgba(2, 44, 30, 0.85) 100%);">
+                            </div>
+                            <div
+                                class="position-absolute bottom-0 start-0 end-0 p-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <div>
+                                    <div class="fw-bold text-white">Precision Ink &amp; Archival Crispness</div>
+                                    <div class="small" style="color: var(--gold-shimmer);">Documents, Academic Notes,
+                                        Presentations &amp; Vivid Photos</div>
+                                </div>
+                                <span class="badge rounded-pill bg-success px-3 py-2">
+                                    <i class="fas fa-truck-fast me-1"></i> Home Delivery
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 3-Step Animated Workflow Simulator -->
+            <div class="reveal-up">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    <div>
+                        <h4 class="fw-bold text-white mb-1">How Photocopy Dokan Delivers Effortless Delight</h4>
+                        <p class="small mb-0" style="color: #A7F3D0;">Select any stage below to preview the white-glove
+                            fulfillment journey:</p>
+                    </div>
+                    <button type="button" id="playAtelierDemoBtn" class="btn btn-sm rounded-pill px-4 py-2 fw-semibold"
+                        style="background: rgba(255,255,255,0.14); color: #F3E5AB; border: 1px solid #D4AF37;">
+                        <i class="fas fa-play me-1"></i> Animate Journey Flow
+                    </button>
+                </div>
+
+                <!-- Animated SVG Connecting Conduit (Desktop) -->
+                <div class="d-none d-lg-block mb-3 px-5">
+                    <svg width="100%" height="24" viewBox="0 0 900 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="60" y1="12" x2="840" y2="12" stroke="#D4AF37" stroke-width="3"
+                            class="svg-flow-line" />
+                        <circle cx="60" cy="12" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2" />
+                        <circle cx="450" cy="12" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2" />
+                        <circle cx="840" cy="12" r="7" fill="#D4AF37" stroke="#FFFFFF" stroke-width="2" />
+                    </svg>
+                </div>
+
+                <div class="row g-4" id="atelierStepsRow">
+                    <!-- Step 1 -->
+                    <div class="col-md-4">
+                        <div class="atelier-step-card active-step" data-step="1">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <span class="step-badge-gold">01</span>
+                                <i class="fas fa-file-arrow-up fs-2" style="color: var(--gold-shimmer);"></i>
+                            </div>
+                            <h5 class="fw-bold text-white mb-2">Upload Files or Images Online</h5>
+                            <p class="small mb-0" style="color: #D1FAE5;">
+                                Patrons effortlessly upload documents, PDFs, or high-resolution images directly through
+                                the <strong>Photocopy Dokan</strong> website from any phone or computer.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="col-md-4">
+                        <div class="atelier-step-card" data-step="2">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <span class="step-badge-gold">02</span>
+                                <i class="fas fa-sliders fs-2" style="color: var(--gold-shimmer);"></i>
+                            </div>
+                            <h5 class="fw-bold text-white mb-2">Tailor Preferences &amp; Pay Smoothly</h5>
+                            <p class="small mb-0" style="color: #D1FAE5;">
+                                Clients specify paper quality, color brilliance, binding style, and quantity, completing
+                                secure digital checkout in moments.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="col-md-4">
+                        <div class="atelier-step-card" data-step="3">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <span class="step-badge-gold">03</span>
+                                <i class="fas fa-house-chimney-user fs-2" style="color: var(--gold-shimmer);"></i>
+                            </div>
+                            <h5 class="fw-bold text-white mb-2">Receive Printed Documents at Home</h5>
+                            <p class="small mb-0" style="color: #D1FAE5;">
+                                Master print technicians produce every page with crisp fidelity and dispatch the neatly
+                                wrapped package straight to the client's residence.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Encouragement Banner with Extra Large Buttons -->
+                <div class="mt-5 p-4 p-md-5 rounded-4 text-center"
+                    style="background: rgba(255, 255, 255, 0.07); border: 1.5px solid rgba(212, 175, 55, 0.4);">
+                    <h4 class="fw-bold text-white mb-2">Ready to Inspect Available Print Services &amp; Current Rates?
+                    </h4>
+                    <p class="small mb-4 mx-auto" style="max-width: 680px; color: #D1FAE5;">
+                        Step into the dedicated <strong>Photocopy Dokan</strong> details page to explore paper finishes,
+                        binding options, live tariff schedules, and instant upload tools.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <button type="button" class="btn-royal-gold btn-giant-cta portal-launch-btn"
+                            data-portal="Photocopy Dokan — Complete Details &amp; Tariff Page">
+                            <i class="fas fa-list-check fs-5"></i>
+                            <span>Explore Photocopy Dokan Details</span>
+                        </button>
+                        <button type="button" class="btn-royal-emerald btn-giant-cta portal-launch-btn"
+                            data-portal="Photocopy Dokan — Available Services Catalog">
+                            <i class="fas fa-print fs-5"></i>
+                            <span>View All Printing Services</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         ROYAL ECOSYSTEM SUMMARY & FOOTER
+         ========================================================================== -->
+    <footer class="royal-footer py-5">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-success-subtle">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 p-2"
+                            style="background: #046A38; border: 1px solid #D4AF37;">
+                            <i class="fas fa-crown text-warning"></i>
+                        </div>
+                        <span class="fw-bold fs-4 text-white">Ahsan IT.Net</span>
+                    </div>
+                    <p class="small opacity-75 mb-3" style="max-width: 420px;">
+                        A unified digital house uniting bespoke software solutions, curated IT and lifestyle e-commerce,
+                        and home-delivered document printing under one standard of royal excellence.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2">Software Craft</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2">Curated Retail</span>
+                        <span class="badge rounded-pill bg-warning-subtle text-dark px-3 py-2">Print Atelier</span>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <h6 class="fw-bold text-uppercase mb-3" style="color: var(--gold-shimmer); letter-spacing: 1px;">
+                        Three Divisions</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="#software-solutions" class="text-white-50 text-decoration-none hover-white"><i
+                                    class="fas fa-chevron-right me-2 text-success"></i>Software Solutions</a></li>
+                        <li><a href="#it-products" class="text-white-50 text-decoration-none hover-white"><i
+                                    class="fas fa-chevron-right me-2 text-success"></i>IT Products &amp; Store</a></li>
+                        <li><a href="#photocopy-dokan" class="text-white-50 text-decoration-none hover-white"><i
+                                    class="fas fa-chevron-right me-2 text-success"></i>Photocopy Dokan</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <h6 class="fw-bold text-uppercase mb-3" style="color: var(--gold-shimmer); letter-spacing: 1px;">
+                        Direct Portal Gateways</h6>
+                    <div class="d-grid gap-2">
+                        <button type="button"
+                            class="btn btn-sm btn-outline-light rounded-pill text-start px-3 py-2 portal-launch-btn"
+                            data-portal="Software Solutions Division">
+                            <i class="fas fa-code me-2 text-success"></i> Enter Software Solutions Hub
+                        </button>
+                        <button type="button"
+                            class="btn btn-sm btn-outline-light rounded-pill text-start px-3 py-2 portal-launch-btn"
+                            data-portal="IT &amp; General E-Commerce Storefront">
+                            <i class="fas fa-bag-shopping me-2 text-success"></i> Enter Retail Storefront
+                        </button>
+                        <button type="button"
+                            class="btn btn-sm btn-outline-light rounded-pill text-start px-3 py-2 portal-launch-btn"
+                            data-portal="Photocopy Dokan Print Portal">
+                            <i class="fas fa-print me-2 text-warning"></i> Enter Photocopy Dokan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 d-flex flex-wrap justify-content-between align-items-center small opacity-75">
+                <div>&copy; 2026 <strong>Ahsan IT.Net</strong>. Crafted with Royal Precision &amp; White-Glove Care.
+                </div>
+                <div>All Three Business Divisions Unified</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back-to-Top Emerald Orb -->
+    <button class="back-to-top-orb" id="backToTopOrb" title="Ascend to Top" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ==========================================================================
+         ROYAL PORTAL TRANSITION & PATRON CONCIERGE MODAL (BOOTSTRAP 5)
+         ========================================================================== -->
+    <div class="modal fade" id="royalPortalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="p-4 text-white text-center" style="background: linear-gradient(135deg, #022C1E, #046A38);">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2"
+                        style="width: 56px; height: 56px; background: rgba(212, 175, 55, 0.2); border: 1.5px solid #D4AF37;">
+                        <i class="fas fa-crown fs-4 text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1" id="modalPortalTitle">Ahsan IT.Net Gateway</h5>
+                    <p class="small mb-0 opacity-75">White-Glove Division Navigation</p>
+                </div>
+                <div class="modal-body p-4 text-center bg-white">
+                    <p class="text-secondary mb-4" id="modalPortalMessage">
+                        <strong>Ahsan IT.Net</strong> prepares the dedicated division portal with full interactive
+                        catalogs, live details, and seamless patron tools.
+                    </p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn-royal-emerald px-4 py-2" data-bs-dismiss="modal">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Continue Exploring Showcase</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         SCRIPTS: JQUERY 3.7 & BOOTSTRAP 5.3 BUNDLE
+         ========================================================================== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            /* 1. Sticky Navbar Elevation & Back-to-Top Orb Visibility */
+            $(window).on('scroll', function () {
+                const scrollTop = $(this).scrollTop();
+                if (scrollTop > 40) {
+                    $('#mainNavbar').addClass('scrolled');
+                } else {
+                    $('#mainNavbar').removeClass('scrolled');
+                }
+
+                if (scrollTop > 420) {
+                    $('#backToTopOrb').css('display', 'flex').fadeIn(250);
+                } else {
+                    $('#backToTopOrb').fadeOut(250);
+                }
+
+                /* Scroll-Reveal Trigger */
+                $('.reveal-up').each(function () {
+                    const elemTop = $(this).offset().top;
+                    const winBottom = scrollTop + $(window).height() - 60;
+                    if (elemTop < winBottom) {
+                        $(this).addClass('is-visible');
+                    }
+                });
+            });
+
+            /* Trigger initial scroll check on load */
+            $(window).trigger('scroll');
+
+            /* Smooth Ascent to Top */
+            $('#backToTopOrb').on('click', function () {
+                $('html, body').animate({ scrollTop: 0 }, 650);
+            });
+
+            /* 2. Interactive Pointer Spotlight on Luxury Cards */
+            $('.spotlight-surface').on('mousemove', function (e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                $(this).css({
+                    '--mouse-x': x + 'px',
+                    '--mouse-y': y + 'px'
+                });
+            });
+
+            /* 3. Instant Live Division Search Filter */
+            const $searchInput = $('#royalSearchInput');
+            const $searchDropdown = $('#searchDropdown');
+
+            $searchInput.on('focus keyup', function () {
+                const query = $(this).val().toLowerCase().trim();
+                $searchDropdown.fadeIn(180);
+
+                $('.search-result-item').each(function () {
+                    const keywords = $(this).data('keywords') + ' ' + $(this).text().toLowerCase();
+                    if (query === '' || keywords.indexOf(query) !== -1) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.nav-search-wrapper').length) {
+                    $searchDropdown.fadeOut(160);
+                }
+            });
+
+            $('.search-result-item').on('click', function () {
+                $searchDropdown.hide();
+            });
+
+            /* 4. Software Solutions Model Filter Switcher */
+            $('.mode-switch-btn').on('click', function () {
+                $('.mode-switch-btn').removeClass('active');
+                $(this).addClass('active');
+
+                const selectedFilter = $(this).data('filter');
+                if (selectedFilter === 'all') {
+                    $('.software-model-col').fadeOut(180, function () {
+                        $(this).removeClass('col-lg-12').addClass('col-lg-6').fadeIn(260);
+                    });
+                } else {
+                    $('.software-model-col').each(function () {
+                        const model = $(this).data('model');
+                        if (model === selectedFilter) {
+                            $(this).removeClass('col-lg-6').addClass('col-lg-12').fadeIn(280);
+                        } else {
+                            $(this).fadeOut(180);
+                        }
+                    });
+                }
+            });
+
+            /* 5. Photocopy Dokan Interactive Step Highlighter & Auto-Simulator */
+            $('.atelier-step-card').on('click', function () {
+                $('.atelier-step-card').removeClass('active-step');
+                $(this).addClass('active-step');
+            });
+
+            let atelierInterval = null;
+            $('#playAtelierDemoBtn').on('click', function () {
+                const $btn = $(this);
+                if (atelierInterval) {
+                    clearInterval(atelierInterval);
+                    atelierInterval = null;
+                    $btn.html('<i class="fas fa-play me-1"></i> Animate Journey Flow');
+                    return;
+                }
+
+                let currentStep = 1;
+                $btn.html('<i class="fas fa-sparkles me-1"></i> Flowing Live...');
+                atelierInterval = setInterval(function () {
+                    currentStep = currentStep >= 3 ? 1 : currentStep + 1;
+                    $('.atelier-step-card').removeClass('active-step');
+                    $('.atelier-step-card[data-step="' + currentStep + '"]').addClass('active-step');
+                }, 1300);
+            });
+
+            /* 6. Royal Portal Launch & Patron Profile Modal Feedback */
+            const royalModal = new bootstrap.Modal(document.getElementById('royalPortalModal'));
+
+            $('.portal-launch-btn').on('click', function () {
+                const portalName = $(this).data('portal') || 'Ahsan IT.Net Division Portal';
+                $('#modalPortalTitle').text(portalName);
+                $('#modalPortalMessage').html(
+                    '<strong>Ahsan IT.Net</strong> routes patrons seamlessly toward <strong>' +
+                    portalName +
+                    '</strong>, showcasing live offerings, visual walkthroughs, and dedicated service details.'
+                );
+                royalModal.show();
+            });
+
+            $('#patronProfileBtn').on('click', function () {
+                $('#modalPortalTitle').text('Ahsan IT.Net — Patron Concierge');
+                $('#modalPortalMessage').html(
+                    'Welcome to the <strong>Ahsan IT.Net</strong> unified patron lounge—connecting software licenses, e-commerce orders, and <strong>Photocopy Dokan</strong> print dispatches in one serene space.'
+                );
+                royalModal.show();
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<!-- 1. CASE STUDY BIG MODAL -->
+<div class="modal fade" id="caseStudyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content rounded-4 overflow-hidden">
+            <div class="modal-header border-bottom" style="border-color: var(--glass-border) !important;">
+                <h4 class="modal-title fw-bold text-brand" id="mCaseClient"></h4>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                    data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i> Close
+                </button>
+            </div>
+            <div class="modal-body p-4 p-lg-5">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-5">
+                        <img id="mCaseImg" src="" loading="lazy" class="img-fluid rounded-4 shadow-lg border"
+                            alt="Case Study Preview">
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="p-3 rounded-3 mb-3 liquid-glass border-start border-4 border-danger">
+                            <span class="badge bg-danger mb-1">CHALLENGE</span>
+                            <p class="mb-0 small text-secondary" id="mCaseProblem"></p>
+                        </div>
+                        <div class="p-3 rounded-3 mb-3 liquid-glass border-start border-4"
+                            style="border-color: #198754 !important;">
+                            <span class="badge bg-brand mb-1">SOLUTION</span>
+                            <p class="mb-0 small text-secondary" id="mCaseSolution"></p>
+                        </div>
+                        <div class="p-3 rounded-3 liquid-glass border-start border-4 border-info">
+                            <span class="badge bg-info text-dark mb-1">RESULT</span>
+                            <p class="mb-0 fw-bold" id="mCaseResult"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top justify-content-between"
+                style="border-color: var(--glass-border) !important;">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Close
+                    Modal</button>
+                <a id="mCaseWhatsAppBtn" href="#" target="_blank" rel="noopener"
+                    class="btn btn-brand rounded-pill px-4">
+                    <i class="fab fa-whatsapp me-2"></i> Discuss on WhatsApp (01948484161)
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. CORE SERVICES PROCESS MODAL -->
+<div class="modal fade" id="processModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header border-bottom" style="border-color: var(--glass-border) !important;">
+                <h4 class="modal-title fw-bold text-brand" id="mProcTitle"></h4>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                    data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i> Close
+                </button>
+            </div>
+            <div class="modal-body p-4 p-lg-5">
+                <div class="mb-4" id="mProcIntro"></div>
+                <div class="row g-3" id="mProcSteps"></div>
+            </div>
+            <div class="modal-footer border-top justify-content-between"
+                style="border-color: var(--glass-border) !important;">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4"
+                    data-bs-dismiss="modal">Close</button>
+                <a id="mProcWhatsAppBtn" href="#" target="_blank" rel="noopener"
+                    class="btn btn-brand rounded-pill px-4">
+                    <i class="fab fa-whatsapp me-2"></i> Ask on WhatsApp (01948484161)
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

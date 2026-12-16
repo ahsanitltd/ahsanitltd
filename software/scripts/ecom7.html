@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce 7 | AHSAN IT</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="project-pricing-scope" data-project-name="Ecom7 - Source Code" data-script-price="2000"
+    data-install-price="2000">
+
+    <!-- Shared Sticky Header -->
+    <div id="include-header" class="sticky-wrapper"></div>
+
+    <main class="py-5">
+        <div class="container py-3">
+
+            <!-- Back Navigation & Laravel Red Badge -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <a href="../index.html#scripts-section" class="btn btn-outline-brand btn-sm rounded-pill px-3">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Scripts
+                </a>
+                <span class="badge badge-laravel px-3 py-2 rounded-pill fw-bold" id="cfgBadge"></span>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="liquid-glass rounded-4 p-4 p-lg-5 mb-5">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7">
+                        <h1 class="fw-bold mb-2" id="cfgHeroTitle"></h1>
+                        <p class="text-secondary lead mb-4" id="cfgHeroSubtitle"></p>
+
+                        <!-- Live View 1, Live View 2, Admin Panel 1 & Admin Panel 2 -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="#details" class="btn btn-brand rounded-pill px-4 fw-bold">
+                                <i class="fas fa-circle-info me-2"></i> System Architecture
+                            </a>
+                            <a id="cfgHeroLive1Btn" href="#" target="_blank" rel="noopener"
+                                class="btn btn-outline-brand rounded-pill px-3 fw-bold">
+                                <i class="fas fa-external-link-alt me-1"></i> Live Preview 1
+                            </a>
+                            <a id="cfgHeroLive2Btn" href="#" target="_blank" rel="noopener"
+                                class="btn btn-outline-brand rounded-pill px-3 fw-bold">
+                                <i class="fas fa-external-link-alt me-1"></i> Live Preview 2
+                            </a>
+                            <a id="cfgHeroAdmin1Btn" href="#" target="_blank" rel="noopener"
+                                class="btn btn-outline-brand rounded-pill px-3">
+                                <i class="fas fa-user-shield me-1"></i> Admin Panel 1
+                            </a>
+                            <a id="cfgHeroAdmin2Btn" href="#" target="_blank" rel="noopener"
+                                class="btn btn-outline-brand rounded-pill px-3">
+                                <i class="fas fa-user-shield me-1"></i> Admin Panel 2
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <img id="cfgHeroImg" src="" alt="E-Commerce 7 Preview"
+                            class="img-fluid rounded-4 shadow-lg border theme-border media-clickable open-full-image">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4" id="details">
+                <!-- Left Column: Credentials, Description, Features & Images/Videos Gallery -->
+                <div class="col-lg-8">
+
+                    <!-- Demo Login Credentials (User + Admin with Copy Buttons) -->
+                    <div class="liquid-glass rounded-4 p-4 p-lg-5 mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h5 class="fw-bold text-brand mb-0">
+                                <i class="fas fa-key me-2"></i> Demo Login Credentials
+                            </h5>
+                            <span class="small text-secondary" id="cfgCredNote"></span>
+                        </div>
+                        <div class="row g-3" id="cfgCredentialsGrid"></div>
+                    </div>
+
+                    <!-- Full Description & Key Features -->
+                    <div class="liquid-glass rounded-4 p-4 p-lg-5 mb-4">
+                        <div class="border-start border-4 ps-3 mb-4" style="border-color: #4f46e5 !important;">
+                            <h4 class="fw-bold mb-1" id="cfgDescHeading"></h4>
+                            <p class="text-secondary small mb-0 text-uppercase" id="cfgDescSubheading"></p>
+                        </div>
+
+                        <p class="text-secondary mb-4" style="line-height: 1.75;" id="cfgFullDescription"></p>
+
+                        <div class="row g-3" id="cfgFeaturesGrid"></div>
+                    </div>
+
+                    <!-- Media Gallery: Images & Videos Tab Switcher -->
+                    <div class="liquid-glass rounded-4 p-4 p-lg-5">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                            <div>
+                                <h5 class="fw-bold mb-1">UI Walkthrough</h5>
+                                <span class="badge bg-brand rounded-pill px-3 py-1" id="cfgGalleryBadge"></span>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="button"
+                                    class="btn btn-brand btn-sm rounded-pill px-3 fw-bold switch-media-tab"
+                                    data-tab="images">
+                                    <i class="fas fa-images me-1"></i> Images
+                                </button>
+                                <button type="button"
+                                    class="btn btn-outline-brand btn-sm rounded-pill px-3 fw-bold switch-media-tab"
+                                    data-tab="videos">
+                                    <i class="fas fa-video me-1"></i> Videos
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TAB 1: IMAGES GALLERY -->
+                        <div id="mediaImagesTab">
+                            <div class="row g-3 mb-3">
+                                <div class="col-lg-7">
+                                    <div class="position-relative rounded-4 overflow-hidden border theme-border h-100 media-clickable open-full-image"
+                                        id="cfgMainSnapshotBox">
+                                        <img id="cfgMainSnapshotImg" src="" alt="Main Marketplace"
+                                            class="w-100 h-100 tour-thumb"
+                                            style="min-height: 250px; max-height: 350px;">
+                                        <span
+                                            class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 start-0 m-3 px-3 py-2 rounded-pill"
+                                            id="cfgMainSnapshotLabel"></span>
+                                        <span
+                                            class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-3 px-2 py-1 rounded-pill small">
+                                            <i class="fas fa-expand me-1"></i> Full View
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="row g-2" id="cfgSubSnapshotsGrid"></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-top theme-border">
+                                <p class="small text-secondary fw-semibold mb-2">More Screenshots (Click any image for
+                                    full preview)</p>
+                                <div class="row g-2" id="cfgExtraSnapshotsGrid"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: VIDEOS GALLERY -->
+                        <div id="mediaVideosTab" class="d-none">
+                            <div class="row g-3" id="cfgVideosGrid"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Pricing Calculator, WhatsApp Buy & Technical Stack -->
+                <div class="col-lg-4" id="buy">
+                    <div class="sticky-top" style="top: 84px; z-index: 1020;">
+
+                        <!-- Pricing Card -->
+                        <div class="liquid-glass rounded-4 p-4 mb-4">
+                            <span class="badge bg-brand rounded-pill mb-2" id="cfgSaleTag"></span>
+                            <h5 class="fw-bold mb-2">Ecom7 - Source Code</h5>
+
+                            <div class="d-flex align-items-baseline gap-2 my-3">
+                                <span class="fs-2 fw-bold text-brand calc-script-price"></span>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input include-install-check" type="checkbox"
+                                    id="includeInstallCheck" checked>
+                                <label class="form-check-label small" for="includeInstallCheck">
+                                    Include cPanel/VPS Setup (<span class="calc-install-price"></span>)
+                                </label>
+                            </div>
+
+                            <div
+                                class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-3 theme-box-soft">
+                                <span class="fw-semibold small">Total Payable:</span>
+                                <span class="fs-5 fw-bold text-brand calc-total-amount"></span>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a id="cfgBuyWhatsAppBtn" href="#" target="_blank" rel="noopener"
+                                    class="btn btn-brand rounded-pill py-2 fw-bold dynamic-wa-order-btn">
+                                    <i class="fab fa-whatsapp me-2"></i> Buy via WhatsApp
+                                </a>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <a id="cfgSideLive1Btn" href="#" target="_blank" rel="noopener"
+                                            class="btn btn-outline-brand btn-sm rounded-pill py-2 w-100 fw-semibold">
+                                            <i class="fas fa-eye me-1"></i> Live 1
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a id="cfgSideLive2Btn" href="#" target="_blank" rel="noopener"
+                                            class="btn btn-outline-brand btn-sm rounded-pill py-2 w-100 fw-semibold">
+                                            <i class="fas fa-eye me-1"></i> Live 2
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a id="cfgSideAdmin1Btn" href="#" target="_blank" rel="noopener"
+                                            class="btn btn-outline-brand btn-sm rounded-pill py-2 w-100">
+                                            <i class="fas fa-user-shield me-1"></i> Admin 1
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a id="cfgSideAdmin2Btn" href="#" target="_blank" rel="noopener"
+                                            class="btn btn-outline-brand btn-sm rounded-pill py-2 w-100">
+                                            <i class="fas fa-user-shield me-1"></i> Admin 2
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4 theme-border">
+
+                            <p class="text-uppercase text-secondary fw-bold small mb-2">What you get:</p>
+                            <ul class="list-unstyled small d-grid gap-2 mb-0" id="cfgDeliverablesList"></ul>
+                        </div>
+
+                        <!-- Technical Stack Card -->
+                        <div class="liquid-glass rounded-4 p-4">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-microchip text-brand me-2"></i> Technical Stack
+                            </h6>
+                            <div class="d-flex flex-wrap gap-2 mb-3" id="cfgTechStackGrid"></div>
+                            <div
+                                class="pt-3 border-top theme-border d-flex justify-content-between align-items-center small">
+                                <span class="text-secondary">Last Update:</span>
+                                <span class="fw-bold" id="cfgLastUpdate"></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FULLSCREEN MEDIA PREVIEW MODAL (IMAGES & VIDEOS) -->
+    <div class="modal fade fullscreen-media-modal" id="fullMediaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 overflow-hidden">
+                <div class="modal-header border-bottom theme-border px-4 py-3">
+                    <div class="fullscreen-media-title-group">
+                        <span class="badge bg-brand rounded-pill flex-shrink-0" id="fullMediaBadge">PREVIEW</span>
+                        <h5 class="modal-title fw-bold mb-0" id="fullMediaTitle">Media Preview</h5>
+                    </div>
+                    <div class="fullscreen-media-actions">
+                        <button type="button" class="btn btn-sm btn-outline-brand rounded-pill px-3"
+                            id="prevFullImageBtn" style="visibility: hidden;">
+                            <i class="fas fa-chevron-left me-1"></i> Prev
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-brand rounded-pill px-3"
+                            id="nextFullImageBtn" style="visibility: hidden;">
+                            Next <i class="fas fa-chevron-right ms-1"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                            data-bs-dismiss="modal">
+                            <i class="fas fa-times me-1"></i> Close
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-body p-3 p-md-4 d-flex flex-column justify-content-between">
+                    <div class="fullscreen-media-stage" id="fullMediaStage"></div>
+                    <div
+                        class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-3 border-top theme-border small">
+                        <span class="text-secondary" id="fullMediaCaption"></span>
+                        <a id="fullMediaExternalLink" href="#" target="_blank" rel="noopener"
+                            class="btn btn-sm btn-outline-brand rounded-pill px-3 d-none">
+                            <i class="fas fa-external-link-alt me-1"></i> Open in New Tab
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Footer -->
+    <div id="include-footer"></div>
+
+    <script src="../js/vendor/jquery.min.js"></script>
+    <script src="../js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="../js/vendor/swiper-bundle.min.js"></script>
+    <script src="../js/vendor/aos.js"></script>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/lang.js"></script>
+    <script src="../js/app.js"></script>
+
+    <script>
+        const SCRIPT_CONFIG = {
+            projectSlug: "ecom7",
+            imageFolder: "images/ecom7",
+            imageExt: "webp",
+            badgeText: "READY LARAVEL SCRIPT",
+            saleTag: "Marketplace Edition",
+            heroTitle: "Digital Marketplace Engine",
+            heroSubtitle: "High-Performance Scripts, Themes & Digital Assets Platform Built with Laravel 11",
+            heroImageNum: "1",
+            liveUrl1: "https://ecom7.ahsanit.net/",
+            liveUrl2: "https://ecom7-v2.ahsanit.net/",
+            adminUrl1: "https://ecom7.ahsanit.net/admin",
+            adminUrl2: "https://ecom7-v2.ahsanit.net/admin",
+            messengerUrl: "https://m.me/ahsanitltd",
+            scriptPrice: 2000,
+            installPrice: 2000,
+            lastUpdate: "May 2026",
+            galleryBadge: "Marketplace Optimized",
+            credentialNote: "Click copy to copy demo credentials",
+            credentials: [
+                {
+                    role: "User Demo Account",
+                    emailLabel: "User Email",
+                    emailValue: "user@ecom7.ahsanit.net",
+                    passLabel: "User Password",
+                    passValue: "12345678"
+                },
+                {
+                    role: "Admin Demo Account",
+                    emailLabel: "Admin Email",
+                    emailValue: "admin@ecom7.ahsanit.net",
+                    passLabel: "Admin Password",
+                    passValue: "12345678"
+                }
+            ],
+            descHeading: "Core Architecture Features",
+            descSubheading: "Multi-Vendor Asset Ecosystem (Ecom7)",
+            fullDescription:
+                "এটি একটি প্রফেশনাল ডিজিটাল মার্কেটপ্লেস সলিউশন। এতে বিশেষ গুরুত্ব দেওয়া হয়েছে Asset Security (S3) এবং Author Commission Payout সিস্টেমের ওপর। এটি মূলত থিমফরেস্ট বা কোডক্যানিয়নের মতো প্ল্যাটফর্ম তৈরির জন্য ডিজাইন করা।",
+            features: [
+                "One-Time & Extended License Logic",
+                "Automated Withdrawal (Payout) System",
+                "Secure S3 / Local Storage Downloads",
+                "Advanced Author Sales Analytics"
+            ],
+            deliverables: [
+                "Full Source Code (Lifetime)",
+                "One-Time & Extended License Logic",
+                "Automated Payout & Author Commission",
+                "Secure S3 / Local File Downloads"
+            ],
+            techStack: [
+                "Laravel 11.x",
+                "PHP 8.2+",
+                "S3 Storage",
+                "FilamentPHP",
+                "Livewire 3"
+            ],
+            mainSnapshot: {
+                num: "1",
+                label: "Main Marketplace",
+                alt: "Main Marketplace"
+            },
+            subSnapshots: [
+                { num: "2", alt: "Author Panel" },
+                { num: "3", alt: "Details Page" },
+                { num: "8", alt: "Sales Graph" },
+                { num: "4", alt: "View All", overlayText: "View All +" }
+            ],
+            extraSnapshots: ["5", "6", "7"],
+            videos: [
+                {
+                    title: "Digital Marketplace Storefront & Licensing Walkthrough",
+                    note: "Overview of digital assets browsing, license selection, and checkout flow.",
+                    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                    watchUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                },
+                {
+                    title: "Author Payouts, S3 Storage & Analytics Tour",
+                    note: "Author commission payouts, S3 secure file delivery, and sales analytics.",
+                    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                    watchUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                }
+            ]
+        };
+    </script>
+    <script src="../js/ecom.js"></script>
+</body>
+
+</html>

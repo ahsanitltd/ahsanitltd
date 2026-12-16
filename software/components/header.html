@@ -1,0 +1,92 @@
+<nav class="navbar navbar-expand-lg mac-sticky-bar px-3 py-2">
+    <div class="container-fluid flex-wrap">
+        <!-- Brand Logo / Name -->
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 nav-home-link" href="">
+            <img class="site-logo-img" style="height: 34px; width: auto;" alt="Logo"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none');">
+            <span class="site-company-name d-none fw-bold text-brand"></span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button class="navbar-toggler mac-menu-trigger border-0" type="button" data-bs-toggle="collapse"
+            data-bs-target="#macNavCollapse" aria-controls="macNavCollapse" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="mac-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="mac-menu-label" data-i18n="menu_btn">Menu</span>
+        </button>
+
+        <!-- Exact Middle Searchbar -->
+        <div class="mx-lg-auto mac-search-center position-relative w-50">
+            <input type="text" id="globalSearch" class="form-control form-control-sm rounded-pill ps-3 pe-5"
+                data-i18n-placeholder="search_all" placeholder="Search scripts, SaaS, services...">
+            <i class="fas fa-search position-absolute top-50 end-0 translate-middle-y me-3 text-brand"></i>
+        </div>
+
+        <!-- Menu Items -->
+
+        <div class="collapse navbar-collapse flex-grow-0" id="macNavCollapse">
+            <div class="mac-drawer-inner">
+                <!-- Quick Controls Row (Language + Theme) -->
+                <div class="mac-drawer-top d-flex d-lg-none align-items-center justify-content-between mb-2 pb-2">
+                    <span class="mac-drawer-kicker" data-i18n="quick_actions">Quick Controls</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button"
+                            class="btn btn-outline-brand btn-sm rounded-pill px-3 fw-bold lang-toggle-btn">
+                            <i class="fas fa-language me-1"></i> <span class="lang-label-text">বাংলা</span>
+                        </button>
+                        <button type="button" class="btn btn-sm liquid-glass rounded-circle p-2 theme-toggle-btn"
+                            title="Toggle Theme">
+                            <i class="fas fa-sun text-warning theme-icon-el"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation Links (2-Column Grid on Small Screens, Inline on Desktop) -->
+                <ul class="navbar-nav mac-nav-grid ms-lg-3 align-items-lg-center fw-semibold">
+                    <li class="nav-item mac-stagger-3">
+                        <a class="nav-link nav-sec-link" data-section="#services-section"
+                            href="index.html#services-section" data-i18n="nav_services">
+                            <i class="fas fa-gears text-brand d-lg-none me-2"></i>Services
+                        </a>
+                    </li>
+                    <li class="nav-item mac-stagger-1">
+                        <a class="nav-link nav-sec-link" data-section="#scripts-section"
+                            href="index.html#scripts-section" data-i18n="nav_scripts">
+                            <i class="fas fa-code text-brand d-lg-none me-2"></i>Scripts
+                        </a>
+                    </li>
+                    <li class="nav-item mac-stagger-2">
+                        <a class="nav-link nav-sec-link" data-section="#subscriptions-section"
+                            href="index.html#subscriptions-section" data-i18n="nav_subs">
+                            <i class="fas fa-layer-group text-brand d-lg-none me-2"></i>Subscriptions
+                        </a>
+                    </li>
+                    <li class="nav-item mac-stagger-4">
+                        <a class="nav-link nav-sec-link" data-section="#contact-section"
+                            href="index.html#contact-section" data-i18n="nav_contact">
+                            <i class="fas fa-paper-plane text-brand d-lg-none me-2"></i>Contact
+                        </a>
+                    </li>
+
+                    <!-- Desktop Language & Theme Buttons -->
+                    <li class="nav-item d-none d-lg-block">
+                        <button type="button"
+                            class="btn btn-outline-brand btn-sm rounded-pill px-3 fw-bold lang-toggle-btn">
+                            <i class="fas fa-language me-1"></i> <span class="lang-label-text">বাংলা</span>
+                        </button>
+                    </li>
+                    <li class="nav-item d-none d-lg-block">
+                        <button type="button" class="btn btn-sm liquid-glass rounded-circle p-2 theme-toggle-btn"
+                            title="Toggle Theme">
+                            <i class="fas fa-sun text-warning theme-icon-el"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
