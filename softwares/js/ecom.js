@@ -17,10 +17,10 @@
     const scope = document.querySelector(".project-pricing-scope");
     if (scope) {
       scope.setAttribute("data-project-name", cfg.heroTitle);
-      scope.setAttribute("data-script-price", String(cfg.scriptPrice || 2000));
+      scope.setAttribute("data-script-price", String(cfg.scriptPrice || 00));
       scope.setAttribute(
         "data-install-price",
-        String(cfg.installPrice || 2000),
+        String(cfg.installPrice || 00),
       );
     }
 

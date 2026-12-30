@@ -72,7 +72,6 @@ const HERO_SLIDES_DATA = [
       title: "Professional Business E-Commerce Website",
       subtitle:
         "Complete website setup without coding or technical headache—packed with fraud guard, order flow, and business-ready tools.",
-      newPrice: "৳2000",
       offerNote: "LIMITED TIME OFFER — BOOK TODAY!",
       highlights: [
         "Ready Laravel E-Commerce Source Script",
@@ -83,7 +82,7 @@ const HERO_SLIDES_DATA = [
         {
           label: "Claim This Offer Now",
           waText:
-            "Hello! I am interested in the ৳2000 Professional Business E-Commerce Website offer.",
+            "Hello! I am interested in the Professional Business E-Commerce Website offer.",
           className: "btn btn-brand btn-lg rounded-pill px-4 fw-bold shadow",
           icon: "fab fa-whatsapp",
           external: true,
@@ -102,7 +101,7 @@ const HERO_SLIDES_DATA = [
       title: "প্রফেশনাল বিজনেস E-commerce ওয়েবসাইট",
       subtitle:
         "কোডিং বা টেকনিক্যাল ঝামেলা ছাড়াই আপনার জন্য কমপ্লিট ওয়েবসাইট সেটআপ—ফ্রড গার্ড, অর্ডার ও স্টক ম্যানেজমেন্টসহ রেডি ফিচারে।",
-      newPrice: "৳2000",
+      newPrice: "0",
       offerNote: "সীমিত সময়ের অফার — আজই বুকিং দিন!",
       highlights: [
         "প্রিমিয়াম রেডি Laravel ই-কমার্স স্ক্রিপ্ট",
@@ -113,7 +112,7 @@ const HERO_SLIDES_DATA = [
         {
           label: "অফারটি নিতে আগ্রহী",
           waText:
-            "আসসালামু আলাইকুম! প্রফেশনাল বিজনেস E-commerce ওয়েবসাইটের ৳2000 অফারটি সম্পর্কে বিস্তারিত জানতে আগ্রহী।",
+            "আসসালামু আলাইকুম! প্রফেশনাল বিজনেস E-commerce ওয়েবসাইটের 0 অফারটি সম্পর্কে বিস্তারিত জানতে আগ্রহী।",
           className: "btn btn-brand btn-lg rounded-pill px-4 fw-bold shadow",
           icon: "fab fa-whatsapp",
           external: true,
@@ -518,8 +517,8 @@ $(document).ready(function () {
     const scope = $(".project-pricing-scope");
     if (scope.length) {
       const projName = scope.data("project-name") || "Laravel Script";
-      const scriptPrice = parseInt(scope.data("script-price"), 10) || 2000;
-      const installPrice = parseInt(scope.data("install-price"), 10) || 2000;
+      const scriptPrice = parseInt(scope.data("script-price"), 10) || 00;
+      const installPrice = parseInt(scope.data("install-price"), 10) || 00;
 
       $(".calc-script-price").text(`৳${scriptPrice.toLocaleString()}`);
       $(".calc-install-price").text(`৳${installPrice.toLocaleString()}`);
